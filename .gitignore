@@ -46,7 +46,6 @@ htmlcov/
 nosetests.xml
 coverage.xml
 *.cover
-*.py,cover
 .hyphenate
 .pytest_cache/
 pytestdebug.log
