@@ -13,7 +13,7 @@ api_key=os.environ.get("OPENAI_API_KEY", None)
 # print(api_key) # will print 'openai_token'
 
 # base_url = os.environ.get("BASE_URL", "https://litellm.aks-hs-prod.int.hyperskill.org")
-model = os.environ.get("MODEL", "gpt-4o-mini")
+model = os.environ.get("MODEL", "gpt-5.1")
 role = os.environ.get("ROLE", "user")
 
 client = openai.OpenAI(
@@ -24,18 +24,12 @@ client = openai.OpenAI(
 if __name__ == '__main__':
     user_prompt = "What are you?"
 
-    response = client.chat.completions.create(
-        model=model,
-        messages = [
-            {
-                "role": role,
-                "content": user_prompt
-            }
-        ],
-        temperature=0.5,
-        # seed=12345
-    )
+    try:
+        response = client.responses.create(
+            model=model,
+            input=user_prompt
+        )
 
-    gpt_response = response.choices[0].message.content
-
-    print(f"{gpt_response}")
+        print(response.output_text)
+    except openai.BadRequestError as e:
+        print(f"Request failed: {e.message}")
