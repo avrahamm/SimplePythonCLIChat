@@ -21,15 +21,26 @@ client = openai.OpenAI(
     # base_url=base_url,
 )
 
+def calculate_cost(input_tokens, output_tokens):
+    """Calculate USD cost for gpt-5-mini."""
+    input_cost = (input_tokens / 1_000_000) * 0.250 # $0.250 per 1M input tokens
+    output_cost = (output_tokens / 1_000_000) * 2.000 # $2.000 per 1M output tokens
+    return input_cost + output_cost
+
+
+
 if __name__ == '__main__':
-    user_prompt = "What are you?"
+    user_prompt = input("Enter a message: ")
 
     try:
         response = client.responses.create(
             model=model,
             input=user_prompt
         )
+        total_cost = calculate_cost(response.usage.input_tokens, response.usage.output_tokens)
+        print("You: " + user_prompt)
+        print("Assistant: " + response.output_text)
+        print("Cost: $" + f"{total_cost:.8f}")
 
-        print(response.output_text)
     except openai.BadRequestError as e:
         print(f"Request failed: {e.message}")
